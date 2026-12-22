@@ -1,0 +1,57 @@
+[project]
+name = "draftdock-mcp"
+version = "0.1.0"
+description = "Isolated agent windows for AutoCAD, over MCP. Unofficial; not affiliated with Autodesk."
+authors = [{ name = "mohyelg" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICES.md"]
+keywords = ["mcp", "model-context-protocol", "cad", "dwg", "drafting", "ai-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+# The offline tests are run against both the newest and the lowest versions allowed here.
+dependencies = [
+    "pywin32>=311; sys_platform == 'win32'",
+    "psutil>=7.0,<8",
+    "mcp>=1.29,<2",
+    "fastmcp>=3.4.5,<4",
+    "ezdxf>=1.4.4,<2",
+    "pydantic>=2.12,<3",
+    "pypdf>=6.0,<8",
+    "Pillow>=11.0",
+    "matplotlib>=3.10,<4",
+    "openpyxl>=3.1,<4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Repository = "https://github.com/mohyelg/draftdock-mcp"
+Issues = "https://github.com/mohyelg/draftdock-mcp/issues"
+
+[project.scripts]
+draftdock-mcp = "draftdock_mcp.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/draftdock_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "*.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
+markers = ["live_backend: exercises backend selection without a CAD connection"]

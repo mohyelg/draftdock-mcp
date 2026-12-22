@@ -1,0 +1,40 @@
+# Drawings and work data: never commit these
+*.dwg
+*.dwt
+*.dxf
+!src/draftdock_mcp/_upstream/templates/*.dxf
+*.bak
+*.sv$
+*.dwl
+*.dwl2
+*.pdf
+*.log
+inbox/
+outbox/
+jobs/
+checkpoints/
+evidence/
+*evidence*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Local settings and secrets
+.env
+.env.*
+.claude/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# Private release review, not for publication
+PUBLISH_REVIEW.md
